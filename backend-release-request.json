@@ -1,0 +1,14 @@
+{
+  "version": "H3.4.31",
+  "tag": "H3.4.31",
+  "pkg_url": "https://aka.doubaocdn.com/s/fWmQD1EiSx",
+  "download_url": "https://aka.doubaocdn.com/s/fWmQD1EiSx",
+  "asset_name": "OWC-V3-backend-H3.4.31-arm64.tar.gz",
+  "sha256": "4b6e5c9a8d80751ac8aa9e12643f83101583f7d526fd4a3fe4198ea5d7a7486e",
+  "size": 3249930,
+  "signature": "nhHmXjQ7HgW0cDCBbEX2AOEr4kE19DGzqsCSChSobIn1FqRSVXmmeC7GPA55ZOqQfbkesfvZUbHMTnMIvZitDA==",
+  "mirror_urls": [
+    "https://github.com/ethandong06-debug/owc-backend-dist/releases/download/H3.4.31/OWC-V3-backend-H3.4.31-arm64.tar.gz"
+  ],
+  "notes": "# H3.4.31 — snapshot 增加存储用量\n\n- 版本：`H3.4.31`\n- 配套 App：`A3.7.129-HOS / 30849`\n- 日期：2026-12-02\n- 类型：arm64 后端包 + 签名 OTA 清单\n\n## 改动\n\n- `/api/v1/snapshot` 新增可选 `storage`：`path`、`total_kb`、`used_kb`、`free_kb`、`used_pct`，单位 KiB。\n- Linux `statfs` 优先 `/overlay`、回退 `/`；`used_kb=total_kb-free_kb`，百分比保留 1 位小数。\n- 采集跟随 5 秒慢变量，不增加 1Hz 系统调用；取不到时整个字段省略，`sources.storage=\"none\"`，不补 0。\n- 鸿蒙资源页无需再改，正式包可直接显示存储占用；旧 App 忽略新增字段。\n\n## 验证\n\n- `go test ./...` 全部通过；`go vet ./...`、`gofmt -l .` 无输出。\n- 新增采集、模型 JSON、API 快照测试。\n- 构建机 `--selftest` 实测返回 `storage` 与 `sources.storage=statfs`。\n\n## 制品\n\n- `OWC-V3-backend-H3.4.31-arm64.tar.gz`\n- 大小：3,249,930 B\n- SHA256：`4b6e5c9a8d80751ac8aa9e12643f83101583f7d526fd4a3fe4198ea5d7a7486e`\n- CDN：https://aka.doubaocdn.com/s/fWmQD1EiSx\n"
+}
