@@ -1,11 +1,8 @@
 {
-  "version": "H3.4.31",
-  "url": "https://aka.doubaocdn.com/s/fWmQD1EiSx",
-  "sha256": "4b6e5c9a8d80751ac8aa9e12643f83101583f7d526fd4a3fe4198ea5d7a7486e",
-  "size": 3249930,
-  "signature": "nhHmXjQ7HgW0cDCBbEX2AOEr4kE19DGzqsCSChSobIn1FqRSVXmmeC7GPA55ZOqQfbkesfvZUbHMTnMIvZitDA==",
-  "notes": "# H3.4.31 — snapshot 增加存储用量\n\n- 版本：`H3.4.31`\n- 配套 App：`A3.7.129-HOS / 30849`\n- 日期：2026-12-02\n- 类型：arm64 后端包 + 签名 OTA 清单\n\n## 改动\n\n- `/api/v1/snapshot` 新增可选 `storage`：`path`、`total_kb`、`used_kb`、`free_kb`、`used_pct`，单位 KiB。\n- Linux `statfs` 优先 `/overlay`、回退 `/`；`used_kb=total_kb-free_kb`，百分比保留 1 位小数。\n- 采集跟随 5 秒慢变量，不增加 1Hz 系统调用；取不到时整个字段省略，`sources.storage=\"none\"`，不补 0。\n- 鸿蒙资源页无需再改，正式包可直接显示存储占用；旧 App 忽略新增字段。\n\n## 验证\n\n- `go test ./...` 全部通过；`go vet ./...`、`gofmt -l .` 无输出。\n- 新增采集、模型 JSON、API 快照测试。\n- 构建机 `--selftest` 实测返回 `storage` 与 `sources.storage=statfs`。\n\n## 制品\n\n- `OWC-V3-backend-H3.4.31-arm64.tar.gz`\n- 大小：3,249,930 B\n- SHA256：`4b6e5c9a8d80751ac8aa9e12643f83101583f7d526fd4a3fe4198ea5d7a7486e`\n- CDN：https://aka.doubaocdn.com/s/fWmQD1EiSx\n",
-  "mirror_urls": [
-    "https://github.com/ethandong06-debug/owc-backend-dist/releases/download/H3.4.31/OWC-V3-backend-H3.4.31-arm64.tar.gz"
-  ]
+  "version": "H3.4.33",
+  "url": "https://aka.doubaocdn.com/s/XrYbdLkFmC",
+  "sha256": "f26a0170fc21f20c7cc526cb293974d854d5d8c2b07ea6ad76abb93e3b951b1a",
+  "size": 3256190,
+  "signature": "88Z1YWrheF96iFJwPy5Vlq+D604Ahn6+zGOUdFcFPvDrkE8BT8KbLq/t+JAAu73YSUVVohImNvMwQXH8cHpJDw==",
+  "notes": "# H3.4.33 — 修复后端对整机网络的副作用\n\n- 版本：`H3.4.33`\n- 日期：2026-12-06\n- 类型：arm64 后端包\n\n## 修复\n\n1. **空家长控制策略不再创建 nft forward 链**：启动时若没有任何 block/schedule，会清理 `inet owc` 表和 iptables `OWC_POL` 跳转；策略未变化时不再每分钟全量 `nft -f` 重写，只有链丢失才重建。\n2. **WireGuard 无 peer 不再放行 WAN UDP**：没有可用 peer 时删除 `owcwg` 防火墙规则，删除最后一个 peer/share 立即收回；只有实际需要连接时才开放端口。\n3. **HTTPS 默认只监听 IPv4**：安装器默认 `0.0.0.0:8443`，不再绑定所有公网 IPv6 地址；只有显式开启 IPv6 远程或存在 `/etc/owc/tls/allow_wan_v6` 标记时才双栈监听，并修复 IPv6 规则重复残留。\n\n## 验证\n\n- Go 单元测试全部通过：空策略清理、固定策略不重复重写、WireGuard 无 peer 移除 WAN 规则、有 peer 恢复规则。\n- `owc-daemon --version`：`H3.4.33`；`--selftest` 正常。\n- 尚未在真实路由器上复测网络延迟，建议安装后在原故障场景复查。"
 }
