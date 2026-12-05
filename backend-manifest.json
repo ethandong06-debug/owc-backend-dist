@@ -1,8 +1,8 @@
 {
-  "version": "H3.4.33",
-  "url": "https://aka.doubaocdn.com/s/XrYbdLkFmC",
-  "sha256": "f26a0170fc21f20c7cc526cb293974d854d5d8c2b07ea6ad76abb93e3b951b1a",
-  "size": 3256190,
-  "signature": "88Z1YWrheF96iFJwPy5Vlq+D604Ahn6+zGOUdFcFPvDrkE8BT8KbLq/t+JAAu73YSUVVohImNvMwQXH8cHpJDw==",
-  "notes": "# H3.4.33 — 修复后端对整机网络的副作用\n\n- 版本：`H3.4.33`\n- 日期：2026-12-06\n- 类型：arm64 后端包\n\n## 修复\n\n1. **空家长控制策略不再创建 nft forward 链**：启动时若没有任何 block/schedule，会清理 `inet owc` 表和 iptables `OWC_POL` 跳转；策略未变化时不再每分钟全量 `nft -f` 重写，只有链丢失才重建。\n2. **WireGuard 无 peer 不再放行 WAN UDP**：没有可用 peer 时删除 `owcwg` 防火墙规则，删除最后一个 peer/share 立即收回；只有实际需要连接时才开放端口。\n3. **HTTPS 默认只监听 IPv4**：安装器默认 `0.0.0.0:8443`，不再绑定所有公网 IPv6 地址；只有显式开启 IPv6 远程或存在 `/etc/owc/tls/allow_wan_v6` 标记时才双栈监听，并修复 IPv6 规则重复残留。\n\n## 验证\n\n- Go 单元测试全部通过：空策略清理、固定策略不重复重写、WireGuard 无 peer 移除 WAN 规则、有 peer 恢复规则。\n- `owc-daemon --version`：`H3.4.33`；`--selftest` 正常。\n- 尚未在真实路由器上复测网络延迟，建议安装后在原故障场景复查。"
+  "version": "H3.4.34",
+  "url": "https://aka.doubaocdn.com/s/k19p6n7Uxi",
+  "sha256": "200a554683a97209a35a2afd9e69baa460cdd04e18ca4f7f02657bfa48265d85",
+  "size": 3256209,
+  "signature": "hXoDh8d2rm82sAio74/fg+8LtVaecbMOD5LtDtjGpCaAs4h7yTtxsZX04hPclz1Bjnm3NmLesXLwNyHVl1GODw==",
+  "notes": "# H3.4.34 — 修复后端对整机网络的副作用\n\n- 版本：`H3.4.34`\n- 日期：2026-12-06\n- 类型：arm64 后端包\n\n## 修复\n\n1. **空家长控制策略不再创建 nft forward 链**：启动时若没有任何 block/schedule，会清理 `inet owc` 表和 iptables `OWC_POL` 跳转；策略未变化时不再每分钟全量 `nft -f` 重写，只有链丢失才重建。\n2. **WireGuard 无 peer 不再放行 WAN UDP**：没有可用 peer 时删除 `owcwg` 防火墙规则，删除最后一个 peer/share 立即收回；无 peer 时和解也不再执行 `nft list ruleset` 全量扫描。\n3. **HTTPS 默认只监听 IPv4**：安装器默认 `0.0.0.0:8443`，不再绑定所有公网 IPv6 地址；只有显式开启 IPv6 远程或存在 `/etc/owc/tls/allow_wan_v6` 标记时才双栈监听，并修复 IPv6 规则重复残留。\n\n## 验证\n\n- Go 单元测试全部通过：空策略清理、固定策略不重复重写、WireGuard 无 peer 移除 WAN 规则、有 peer 恢复规则、无 peer 跳过完整 nft 规则扫描。\n- `owc-daemon --version`：`H3.4.34`；`--selftest` 正常。\n- 尚未在真实路由器上复测网络延迟，建议安装后在原故障场景复查。\n\n## 制品\n\n- `OWC-V3-backend-H3.4.34-arm64.tar.gz`\n- 大小：3,256,209 B\n- SHA256：`200a554683a97209a35a2afd9e69baa460cdd04e18ca4f7f02657bfa48265d85`\n- CDN：https://aka.doubaocdn.com/s/k19p6n7Uxi\n- 飞书：https://my.feishu.cn/file/VzIQbetsqo3XcKxOTHicRaScn8d"
 }
