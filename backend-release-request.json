@@ -1,0 +1,14 @@
+{
+  "version": "H3.4.37",
+  "tag": "H3.4.37",
+  "pkg_url": "https://aka.doubaocdn.com/s/YDxHgVVmdb",
+  "download_url": "https://aka.doubaocdn.com/s/YDxHgVVmdb",
+  "asset_name": "OWC-V3-backend-H3.4.37-arm64.tar.gz",
+  "sha256": "6c2680de9b8d86cdde4903fcc1e0cf42f222503d35535c577c54336f21c60187",
+  "size": 3306724,
+  "signature": "SDGEsqhgEYo2ZBQgIGviwfhocwSMXTRCgRGjC5owjTo5oYOk4bWWxUVAKD9s5ODcS0AR+0fD+CSsRwLXBDZACg==",
+  "mirror_urls": [
+    "https://github.com/ethandong06-debug/owc-backend-dist/releases/download/H3.4.37/OWC-V3-backend-H3.4.37-arm64.tar.gz"
+  ],
+  "notes": "# H3.4.37 — 雅典娜屏幕 API\n\n- 版本：`H3.4.37`\n- 日期：2026-12-06\n- 类型：arm64 后端包\n\n## 新增\n\n1. `GET /api/v1/screen`：探测 athena-led v1/v2，返回驱动、版本、运行状态、控制口、配置状态、模块目录与能力限制。\n2. `PUT /api/v1/screen`：深合并当前配置，校验后备份、原子写入、重启服务并等待 PID/PONG；失败恢复旧配置并再次重启。\n3. `POST /api/v1/screen/command`：白名单命令 `off/wake/toggle/next/home/ping/light/show`，控制口只连 `127.0.0.1`。\n4. `POST /api/v1/screen/service`：`start/stop/restart`，等待进程与控制口就绪。\n5. `GET /api/v1/capabilities` 增加 `screen` 能力；新增 `SCREEN_*` 错误码。\n\n## 兼容与修复\n\n- v2：保留 general 未知 option；重建命名轮播段；MQTT 密码/心知 Key 仅在新值或 clear 标志时写入。\n- v1：正确回填并写入 `custom_text`、`url`、`tempFlag`，不再用默认值覆盖旧配置。\n- `show` 文本限制 ASCII + `℃`，1–32 字符；控制口 1.5s 连接、2s 读超时。\n\n## 验证\n\n- `go build ./...`、`go test ./...` 全部通过。\n- 新增 `TestScreenReadsV2StateAndCatalog`、`TestScreenApplyV2WritesAndRestarts`、`TestScreenApplyV2RollsBackOnUnhealthyRestart`、`TestScreenCommandAllowList`、`TestScreenV1ReadAndApply`、`TestScreenAPIReadAndValidationErrors`。\n- `owc-daemon --version`：`H3.4.37`；`--selftest` 正常。\n- 尚未在雅典娜真机安装；建议先在可回滚窗口内更新。\n\n## 制品\n\n- `OWC-V3-backend-H3.4.37-arm64.tar.gz`\n- 大小：3,306,724 B\n- SHA256：`6c2680de9b8d86cdde4903fcc1e0cf42f222503d35535c577c54336f21c60187`\n- CDN：https://aka.doubaocdn.com/s/YDxHgVVmdb\n- 飞书：https://my.feishu.cn/file/P6VAbckzvog6HaxtyE5cawfun4f"
+}
