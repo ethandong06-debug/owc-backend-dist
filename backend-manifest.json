@@ -1,11 +1,9 @@
 {
-  "version": "H3.4.37",
-  "url": "https://aka.doubaocdn.com/s/YDxHgVVmdb",
-  "sha256": "6c2680de9b8d86cdde4903fcc1e0cf42f222503d35535c577c54336f21c60187",
-  "size": 3306724,
-  "signature": "SDGEsqhgEYo2ZBQgIGviwfhocwSMXTRCgRGjC5owjTo5oYOk4bWWxUVAKD9s5ODcS0AR+0fD+CSsRwLXBDZACg==",
-  "notes": "# H3.4.37 — 雅典娜屏幕 API\n\n- 版本：`H3.4.37`\n- 日期：2026-12-06\n- 类型：arm64 后端包\n\n## 新增\n\n1. `GET /api/v1/screen`：探测 athena-led v1/v2，返回驱动、版本、运行状态、控制口、配置状态、模块目录与能力限制。\n2. `PUT /api/v1/screen`：深合并当前配置，校验后备份、原子写入、重启服务并等待 PID/PONG；失败恢复旧配置并再次重启。\n3. `POST /api/v1/screen/command`：白名单命令 `off/wake/toggle/next/home/ping/light/show`，控制口只连 `127.0.0.1`。\n4. `POST /api/v1/screen/service`：`start/stop/restart`，等待进程与控制口就绪。\n5. `GET /api/v1/capabilities` 增加 `screen` 能力；新增 `SCREEN_*` 错误码。\n\n## 兼容与修复\n\n- v2：保留 general 未知 option；重建命名轮播段；MQTT 密码/心知 Key 仅在新值或 clear 标志时写入。\n- v1：正确回填并写入 `custom_text`、`url`、`tempFlag`，不再用默认值覆盖旧配置。\n- `show` 文本限制 ASCII + `℃`，1–32 字符；控制口 1.5s 连接、2s 读超时。\n\n## 验证\n\n- `go build ./...`、`go test ./...` 全部通过。\n- 新增 `TestScreenReadsV2StateAndCatalog`、`TestScreenApplyV2WritesAndRestarts`、`TestScreenApplyV2RollsBackOnUnhealthyRestart`、`TestScreenCommandAllowList`、`TestScreenV1ReadAndApply`、`TestScreenAPIReadAndValidationErrors`。\n- `owc-daemon --version`：`H3.4.37`；`--selftest` 正常。\n- 尚未在雅典娜真机安装；建议先在可回滚窗口内更新。\n\n## 制品\n\n- `OWC-V3-backend-H3.4.37-arm64.tar.gz`\n- 大小：3,306,724 B\n- SHA256：`6c2680de9b8d86cdde4903fcc1e0cf42f222503d35535c577c54336f21c60187`\n- CDN：https://aka.doubaocdn.com/s/YDxHgVVmdb\n- 飞书：https://my.feishu.cn/file/P6VAbckzvog6HaxtyE5cawfun4f",
-  "mirror_urls": [
-    "https://github.com/ethandong06-debug/owc-backend-dist/releases/download/H3.4.37/OWC-V3-backend-H3.4.37-arm64.tar.gz"
-  ]
+  "version": "H3.4.38",
+  "url": "https://aka.doubaocdn.com/s/0gFDKHR3T8",
+  "sha256": "e604f7fccfd79dd6f7469dac2b1bc7318a730db78efa8e867a9cb779cd61b81d",
+  "size": 3311354,
+  "signature": "lymfVTpLTVxhAb9vIZ+JT272FDgBGr7TyeM4MvfAsFWhtcsNn/nKU1lyEpkSnar0YKz75Bak3d3A6QsLED/HAA==",
+  "notes": "# H3.4.38 — 登录前可读证书指纹，回滚不再假报成功\n\n- 版本：`H3.4.38`\n- 日期：2026-12-07\n- 类型：arm64 后端包 / OTA 包\n\n## 改动\n\n1. `GET /api/v1/tls` 改为登录前可读，只返回 `enabled`、证书 `fingerprint`、`spki_sha256` 和 `not_after`；鸿蒙端可在发密码前做首次证书固定。证书指纹本身就是 TLS 握手公开信息，不包含私钥或配置。\n2. 自愈回滚不再吞掉 `os.Remove`、写配置、重载 firewall 的错误；回滚失败会写进返回消息，`rolled_back` 不再假报 `true`。\n3. 配置快照新增原文件权限；恢复时按原 mode 写回，不再统一 `0644`。快照读取失败时保留“文件存在”事实，回滚不会误删原文件。\n4. 认证缓存上限固定为 4096；达到上限先清过期项，仍有满额则淘汰最早到期项，避免只增不减。\n5. 补测试：配置恢复保留 `0600`、认证缓存满额淘汰、TLS 路由登录前可读。\n\n## 验证\n\n- `go test ./...`：全部通过。\n- `gofmt` 已执行。\n- 包结构：`owc-v3-deploy/{bin,config,owc-daemon/dist}`，共 10 个条目。\n- SHA-256：`e604f7fccfd79dd6f7469dac2b1bc7318a730db78efa8e867a9cb779cd61b81d`。\n\n## 边界\n\n- 未在雅典娜真机执行本轮 OTA；升级前仍建议保留当前后端包回滚。",
+  "mirror_urls": []
 }
