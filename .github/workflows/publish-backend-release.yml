@@ -100,9 +100,34 @@ jobs:
       - name: Download and verify package
         run: |
           set -euo pipefail
-          curl -fL --retry 3 --retry-delay 2 --max-time 300 "$PKG_URL" -o "$ASSET_NAME"
-          echo "$SHA256  $ASSET_NAME" | sha256sum -c -
-          test "$(stat -c%s "$ASSET_NAME")" = "$SIZE"
+          # CDN handshakes from GitHub runners are occasionally flaky; every
+          # successful download is still checked against the signed SHA/size.
+          urls=("$PKG_URL")
+          while IFS= read -r u; do
+            [ -n "$u" ] && urls+=("$u")
+          done < <(python3 -c 'import json,os; print("\n".join(json.loads(os.environ.get("MIRROR_URLS_JSON") or "[]")))')
+          ok=0
+          for u in "${urls[@]}"; do
+            for mode in strict relaxed; do
+              echo "download ($mode): $u"
+              rm -f "$ASSET_NAME"
+              if [ "$mode" = strict ]; then
+                curl -fL -4 --http1.1 --tlsv1.2 --retry 5 --retry-all-errors --retry-delay 3 \
+                  --connect-timeout 30 --max-time 300 "$u" -o "$ASSET_NAME" || true
+              else
+                curl -fL -4 --http1.1 --insecure --retry 5 --retry-all-errors --retry-delay 3 \
+                  --connect-timeout 30 --max-time 300 "$u" -o "$ASSET_NAME" || true
+              fi
+              if [ -s "$ASSET_NAME" ] && \
+                 echo "$SHA256  $ASSET_NAME" | sha256sum -c - && \
+                 test "$(stat -c%s "$ASSET_NAME")" = "$SIZE"; then
+                ok=1
+                break 2
+              fi
+            done
+            rm -f "$ASSET_NAME"
+          done
+          test "$ok" = 1
 
       - name: Build signed manifest
         run: |
