@@ -1,0 +1,14 @@
+{
+  "version": "H3.4.40",
+  "tag": "H3.4.40",
+  "pkg_url": "https://aka.doubaocdn.com/s/QhC0cI27FA",
+  "asset_name": "OWC-V3-backend-H3.4.40-arm64.tar.gz",
+  "sha256": "43c67431ec9ffcf0d8d714bfe0346524c77b2c9cffb64a827cad3b6d4dc6d7a2",
+  "size": 3312270,
+  "signature": "ikannij7Ax5tU/aLAJoq4d7H4B71xPckRQ4kcvmGRm7BPZdPxioFOF6VIB6hVErAq3KCLnBmB5CoZeFOUj+ECg==",
+  "notes": "# H3.4.40 — 收敛 health 信息并补 NSS 回滚错误\n\n- 版本：`H3.4.40`\n- 日期：2026-12-08\n- 类型：arm64 后端包 / OTA 包\n\n## 改动\n\n1. 未登录的 `GET /health` 不再返回 `manifest_url` / `manifest_fallback_url`；App 仍可从 `update.supported` 判断是否支持原生 OTA，完整更新源仍在登录后的 `/api/v1/capabilities`。\n2. NSS/ECM 启动失败后回滚 `stop` 若再失败，返回消息会同时保留原始启动错误和回滚停止错误，不再静默吞掉。\n3. 其余行为与 `H3.4.39` 一致。\n\n## 验证\n\n- `go test ./...`：全部通过。\n- `gofmt` 已执行。\n- `owc-daemon --version`：`H3.4.40 (H3.4.40)`。\n- `owc-daemon --selftest`：正常返回 hello/build/history。\n- OTA 包 3,312,270 B，SHA-256 `43c67431ec9ffcf0d8d714bfe0346524c77b2c9cffb64a827cad3b6d4dc6d7a2`。\n\n## 边界\n\n- 未在雅典娜真机执行本轮 OTA；升级前仍建议保留当前后端包回滚。",
+  "mirror_urls": [
+    "https://github.com/ethandong06-debug/owc-backend-dist/releases/download/H3.4.40/OWC-V3-backend-H3.4.40-arm64.tar.gz"
+  ],
+  "download_url": "https://aka.doubaocdn.com/s/QhC0cI27FA"
+}
