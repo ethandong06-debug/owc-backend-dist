@@ -2,6 +2,13 @@
 
 OWC V3 后端的公开**发行通道**。源码仓库保持私有；这里只放已签名、可校验的 OTA 产物。
 
+## V3 版本归档
+
+V3 后端 `H3.*` 正式版本已全部进入 GitHub Releases，共 **46 个 tag**；最新为 `H3.4.36`。本次补档的 7 个版本（H3.2.1、H3.4.30、H3.4.32–H3.4.36）均有独立说明和 arm64 安装包。
+
+- 逐版本清单：https://github.com/ethandong06-debug/owc-console/blob/main/docs/releases/V3-GITHUB-ARCHIVE.md
+- V3 Release 列表：https://github.com/ethandong06-debug/owc-backend-dist/releases
+
 ## 固定清单地址
 
 ```
